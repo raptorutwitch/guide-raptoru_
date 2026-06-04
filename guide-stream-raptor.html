@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raptor — Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0b06; --ink:#f4ead2; --soft:#a99c7e; --faint:#736a54;
+  --gold:#e9b53a; --gold-b:#ffd877; --line:rgba(255,255,255,.08);
+  --card:rgba(255,255,255,.025); --accent:var(--gold);
+  --serif:"Bricolage Grotesque",sans-serif; --sans:"Outfit",sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.4;-webkit-font-smoothing:antialiased;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 500px at 85% -5%,rgba(233,181,58,.14),transparent 60%),
+             radial-gradient(700px 600px at 5% 5%,rgba(176,60,40,.10),transparent 55%),
+             linear-gradient(180deg,#0e0b06,#0b0905)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:22px 20px 64px}
+
+.head{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.coin{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:#5a3d05;font-family:var(--serif);font-weight:800;font-size:17px;
+  background:radial-gradient(circle at 35% 30%,var(--gold-b),var(--gold) 55%,#a9760f);box-shadow:0 0 0 2px #6e4d08,0 0 14px rgba(233,181,58,.5)}
+.head h1{font-family:var(--serif);font-weight:800;font-size:24px;letter-spacing:-.5px}
+.head .tag{color:var(--soft);font-size:14px;font-weight:500}
+.head .tag b{color:var(--gold-b);font-weight:600}
+.head .bal{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--card);white-space:nowrap}
+.head .bal b{color:var(--gold-b)}
+
+.cols{columns:2;column-gap:18px}
+@media(max-width:760px){.cols{columns:1}}
+
+.block{break-inside:avoid;margin-bottom:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.block.earn{--accent:#e9b53a}
+.block.passive{--accent:#d4af37}
+.block.casino{--accent:#33c98a}
+.block.chaos{--accent:#ff6a45}
+.block.mini{--accent:#6ea8ff}
+.block.links{--accent:#c79bff}
+
+.bh{display:flex;align-items:center;gap:9px;padding:11px 15px;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.bh .e{font-size:16px}
+.bh h2{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.2px;color:var(--ink)}
+.bh .n{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--accent);opacity:.8;letter-spacing:1px}
+
+.row{display:flex;align-items:baseline;gap:10px;padding:8px 15px;border-top:1px solid rgba(255,255,255,.04)}
+.row:first-of-type{border-top:none}
+.row .d{font-size:13.5px;color:var(--soft);flex:1;min-width:0}
+.row .d b{color:var(--ink);font-weight:600}
+.row .d .hi{color:var(--accent);font-weight:600}
+.row .cost{font-family:var(--mono);font-size:11px;color:var(--gold-b);background:rgba(233,181,58,.15);border:1px solid rgba(233,181,58,.3);padding:2px 7px;border-radius:6px;white-space:nowrap}
+
+.cmd{flex:0 0 auto;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:12.5px;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 11%,transparent);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+  padding:3px 9px;border-radius:7px;transition:.13s;white-space:nowrap}
+.cmd:hover{background:color-mix(in srgb,var(--accent) 20%,transparent);transform:translateY(-1px)}
+.cmd:active{transform:scale(.96)}
+.cmd.copied{color:#fff;background:color-mix(in srgb,var(--accent) 38%,transparent)}
+.tagword{flex:0 0 auto;font-family:var(--mono);font-weight:700;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+
+.pills{display:flex;flex-wrap:wrap;gap:7px;padding:12px 15px}
+.pills a{text-decoration:none}
+.pill{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--accent);cursor:pointer;
+  background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+  padding:5px 11px;border-radius:999px;transition:.13s;white-space:nowrap;display:inline-block}
+.pill:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.pill.copied{color:#fff;background:color-mix(in srgb,var(--accent) 38%,transparent)}
+
+.foot{margin-top:8px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.5px}
+.foot b{color:var(--gold-b)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#1a140a;border:1px solid var(--line);
+  color:var(--gold-b);font-family:var(--mono);font-size:12px;font-weight:700;padding:9px 17px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.hint{font-size:11px;color:var(--faint);text-align:center;margin:-12px 0 22px}
+.hint b{color:var(--soft)}
+
+.soon{opacity:.5}
+.soon .d::after{content:" (prochainement)";font-size:10px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <span class="coin">R</span>
+    <div>
+      <h1 id="brand">RAPTOR</h1>
+      <div class="tag">Gagne des <b>jetons</b> &rarr; joue &rarr; fais le bordel.</div>
+    </div>
+    <span class="bal">solde : <b>!jetons</b></span>
+  </div>
+  <div class="hint">&#128161; Clique une commande pour la <b>copier</b>.</div>
+
+  <div class="cols">
+
+    <!-- GAGNER : PASSIF -->
+    <div class="block passive">
+      <div class="bh"><span class="e">&#128515;</span><h2>Jetons gratuits</h2><span class="n">PASSIF</span></div>
+      <div class="row"><span class="tagword">Regarde</span><span class="d">le live &rarr; jetons <b>automatiques</b></span></div>
+      <div class="row"><span class="tagword">Follow</span><span class="d"><b>500 jetons</b> (une seule fois)</span></div>
+      <div class="row"><span class="tagword">Sub</span><span class="d"><b>bonus important</b> de jetons</span></div>
+      <div class="row"><span class="tagword">Bits</span><span class="d">convertis automatiquement en jetons</span></div>
+    </div>
+
+    <!-- GAGNER : ACTIF -->
+    <div class="block earn">
+      <div class="bh"><span class="e">&#129689;</span><h2>Gagner plus</h2><span class="n">ACTIF</span></div>
+      <div class="row"><span class="cmd" data-cmd="!daily">!daily</span><span class="d">quotidien, <b>monte avec ta s&eacute;rie</b></span></div>
+      <div class="row"><span class="tagword">Resub</span><span class="d">fais tourner la <b>roue &agrave; jetons</b></span></div>
+      <div class="row"><span class="cmd" data-cmd="!cashin 1000">!cashin</span><span class="d">points de cha&icirc;ne &rarr; jetons</span></div>
+    </div>
+
+    <!-- CASINO -->
+    <div class="block casino">
+      <div class="bh"><span class="e">&#127920;</span><h2>Le casino</h2><span class="n">!CASINO</span></div>
+      <div class="row"><span class="cmd" data-cmd="!jetons">!jetons</span><span class="d">ton solde</span></div>
+      <div class="row"><span class="cmd" data-cmd="!roulette 100">!roulette</span><span class="d"><span class="hi">1 chance sur 2</span>, mise en param</span></div>
+      <div class="row"><span class="cmd" data-cmd="!slot 100">!slot</span><span class="d">aligne <b>3 emojis</b>, mise en param</span></div>
+      <div class="row"><span class="cmd" data-cmd="!duel pseudo 100">!duel</span><span class="d">duel &agrave; 2, <b>le gagnant rafle</b>, somme en param</span></div>
+      <div class="row"><span class="cmd" data-cmd="!oracle">!oracle</span><span class="d">8-ball &mdash; pose une question</span></div>
+      <div class="row"><span class="cmd" data-cmd="!topc">!topc</span><span class="d">classement des plus riches</span></div>
+      <div class="row"><span class="cmd" data-cmd="!give pseudo 100">!give</span><span class="d">donner des jetons, somme en param</span></div>
+    </div>
+
+    <!-- CHAOS -->
+    <div class="block chaos">
+      <div class="bh"><span class="e">&#128165;</span><h2>Foutre le bordel</h2><span class="n">POUR RIRE</span></div>
+      <div class="row"><span class="cmd" data-cmd="!rb">!rb</span><span class="cost">25&thinsp;000 &#129689;</span><span class="d">&laquo;&nbsp;d&eacute;coupe&nbsp;&raquo; un viewer (sabre, foudre, vague, R&amp;M)</span></div>
+      <div class="row"><span class="cmd" data-cmd="!bonk">!bonk</span><span class="cost">500 &#129689;</span><span class="d">objet/emote sur la cam (+ <b>combos</b>)</span></div>
+      <div class="row"><span class="cmd" data-cmd="!tts">!tts</span><span class="cost">2000 &#129689;</span><span class="d">perso <b>lit ton message</b> &agrave; l'&eacute;cran</span></div>
+    </div>
+
+    <!-- MINI-JEUX -->
+    <div class="block mini">
+      <div class="bh"><span class="e">&#127919;</span><h2>Mini-jeux</h2><span class="n">SOIS RAPIDE</span></div>
+      <div class="row"><span class="tagword">Mots</span><span class="d">devine le mot m&eacute;lang&eacute; &middot; <span class="hi">&lt;30s = &times;3</span> &middot; sinon le gain monte</span></div>
+      <div class="row soon"><span class="cmd" data-cmd="!coffre">!coffre</span><span class="d">trouve le code &agrave; 3 chiffres</span></div>
+    </div>
+
+    <!-- LIENS -->
+    <div class="block links">
+      <div class="bh"><span class="e">&#128279;</span><h2>Liens &amp; commandes</h2></div>
+      <div class="pills">
+        <a class="pill" id="lkPortfolio" href="#" target="_blank" rel="noopener">!portfolio</a>
+        <a class="pill" id="lkBoutique" href="#" target="_blank" rel="noopener">!boutique</a>
+        <a class="pill" id="lkSubgoal" href="#" target="_blank" rel="noopener">!subgoal</a>
+        <a class="pill" id="lkReact" href="#" target="_blank" rel="noopener">!react</a>
+        <span class="pill" data-cmd="!battletag">!battletag</span>
+        <span class="pill" data-cmd="!wenou">!wenou</span>
+        <span class="pill" data-cmd="!lacrimatica">!lacrimatica</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<div class="toast" id="toast">copi&eacute; &check;</div>
+
+<script>
+/* ===== CONFIG — modifie ici ===== */
+const CONFIG = {
+  channel: "RAPTOR",
+  guideCommand: "!guide",
+  battletag: "Raptor#24938",
+  links: {
+    portfolio: "https://raptoru-portfolio.vercel.app/",
+    boutique:  "https://raptoonsmotion.etsy.com/",
+    subgoal:   "https://textup.fr/870656lu",
+    react:     "https://www.youtube.com/playlist?list=PLylv601WFMWzt2s6WREoaycPaiwr_O5xi"
+  }
+};
+
+document.getElementById('brand').textContent = CONFIG.channel;
+document.title = CONFIG.channel + " — Guide";
+document.getElementById('foot').innerHTML = 'Reviens ici avec <b>'+CONFIG.guideCommand+'</b> &middot; BattleTag : <b>'+CONFIG.battletag+'</b>';
+const L=CONFIG.links;
+lkPortfolio.href=L.portfolio; lkBoutique.href=L.boutique; lkSubgoal.href=L.subgoal; lkReact.href=L.react;
+
+const toast=document.getElementById('toast');let tt;
+document.querySelectorAll('[data-cmd]').forEach(el=>{
+  el.addEventListener('click',()=>{
+    const t=el.getAttribute('data-cmd');
+    navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});
+    el.classList.add('copied');setTimeout(()=>el.classList.remove('copied'),800);
+    toast.textContent=t+' copié ✓';toast.classList.add('show');
+    clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1400);
+  });
+});
+</script>
+</body>
+</html>
