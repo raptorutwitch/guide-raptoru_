@@ -37,8 +37,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 @media(max-width:760px){.cols{columns:1}}
 
 .block{break-inside:avoid;margin-bottom:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
-.block.earn{--accent:#e9b53a}
 .block.passive{--accent:#d4af37}
+.block.earn{--accent:#e9b53a}
 .block.casino{--accent:#33c98a}
 .block.chaos{--accent:#ff6a45}
 .block.mini{--accent:#6ea8ff}
@@ -63,6 +63,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .cmd:hover{background:color-mix(in srgb,var(--accent) 20%,transparent);transform:translateY(-1px)}
 .cmd:active{transform:scale(.96)}
 .cmd.copied{color:#fff;background:color-mix(in srgb,var(--accent) 38%,transparent)}
+.cmd b{color:var(--gold-b);font-weight:800}
 .tagword{flex:0 0 auto;font-family:var(--mono);font-weight:700;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
 
 .pills{display:flex;flex-wrap:wrap;gap:7px;padding:12px 15px}
@@ -103,16 +104,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
   <div class="cols">
 
-    <!-- GAGNER : PASSIF -->
+    <!-- PASSIF -->
     <div class="block passive">
       <div class="bh"><span class="e">&#128515;</span><h2>Jetons gratuits</h2><span class="n">PASSIF</span></div>
-      <div class="row"><span class="tagword">Regarde</span><span class="d">le live &rarr; jetons <b>automatiques</b></span></div>
+      <div class="row"><span class="tagword">Regarde</span><span class="d">le live &rarr; <b>jetons automatiques</b></span></div>
       <div class="row"><span class="tagword">Follow</span><span class="d"><b>500 jetons</b> (une seule fois)</span></div>
       <div class="row"><span class="tagword">Sub</span><span class="d"><b>bonus important</b> de jetons</span></div>
+      <div class="row"><span class="tagword">Subgift</span><span class="d">tu reçois les jetons quand quelqu'un te <b>gift</b></span></div>
+      <div class="row"><span class="tagword">Don</span><span class="d"><b>bonus</b> de jetons (selon le montant)</span></div>
       <div class="row"><span class="tagword">Bits</span><span class="d">convertis automatiquement en jetons</span></div>
     </div>
 
-    <!-- GAGNER : ACTIF -->
+    <!-- ACTIF -->
     <div class="block earn">
       <div class="bh"><span class="e">&#129689;</span><h2>Gagner plus</h2><span class="n">ACTIF</span></div>
       <div class="row"><span class="cmd" data-cmd="!daily">!daily</span><span class="d">quotidien, <b>monte avec ta s&eacute;rie</b></span></div>
@@ -124,12 +127,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="block casino">
       <div class="bh"><span class="e">&#127920;</span><h2>Le casino</h2><span class="n">!CASINO</span></div>
       <div class="row"><span class="cmd" data-cmd="!jetons">!jetons</span><span class="d">ton solde</span></div>
-      <div class="row"><span class="cmd" data-cmd="!roulette 100">!roulette</span><span class="d"><span class="hi">1 chance sur 2</span>, mise en param</span></div>
-      <div class="row"><span class="cmd" data-cmd="!slot 100">!slot</span><span class="d">aligne <b>3 emojis</b>, mise en param</span></div>
-      <div class="row"><span class="cmd" data-cmd="!duel pseudo 100">!duel</span><span class="d">duel &agrave; 2, <b>le gagnant rafle</b>, somme en param</span></div>
+      <div class="row"><span class="cmd" data-cmd="!roulette 1500">!roulette <b>1500</b></span><span class="d"><span class="hi">1 chance sur 2</span></span></div>
+      <div class="row"><span class="cmd" data-cmd="!slot 250">!slot <b>250</b></span><span class="d">aligne <b>3 emojis</b></span></div>
+      <div class="row"><span class="cmd" data-cmd="!duel @pseudo 1000">!duel @<b>pseudo 1000</b></span><span class="d"><b>le gagnant rafle</b> la mise</span></div>
       <div class="row"><span class="cmd" data-cmd="!oracle">!oracle</span><span class="d">8-ball &mdash; pose une question</span></div>
       <div class="row"><span class="cmd" data-cmd="!topc">!topc</span><span class="d">classement des plus riches</span></div>
-      <div class="row"><span class="cmd" data-cmd="!give pseudo 100">!give</span><span class="d">donner des jetons, somme en param</span></div>
+      <div class="row"><span class="cmd" data-cmd="!give @pseudo 500">!give @<b>pseudo 500</b></span><span class="d">donner des jetons</span></div>
     </div>
 
     <!-- CHAOS -->
